@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
-// Etapa 8 VPS: bajo mycarrito.com.ar/super-panel usar NEXT_PUBLIC_BASE_PATH=/super-panel
-// Etapa 5 Vercel: en subdominio (superpanel.mycarrito.com.ar) NO definir NEXT_PUBLIC_BASE_PATH
+// VPS subdominio (superpanel.mycarrito.com.ar): NO definir NEXT_PUBLIC_BASE_PATH.
+// VPS bajo path (mycarrito.com.ar/super-panel): NEXT_PUBLIC_BASE_PATH=/super-panel
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const nextConfig = {
