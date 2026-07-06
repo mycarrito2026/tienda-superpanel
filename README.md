@@ -4,7 +4,7 @@ Panel separado para administración de tiendas (CRUD de `stores`) y creación de
 
 ## Requisitos
 
-- Backend con rutas `/admin/stores` (GET, POST, PUT, DELETE) y `/admin/stores/:id/crear-usuario` (POST), protegidas por `verificarSuperAdmin`.
+- Backend con rutas `/admin/stores` (GET, POST, PUT, DELETE), `/admin/stores/:id/crear-usuario` (POST) y gestión de usuarios de tienda en `myca_admin`: `/admin/stores/:id/usuarios` (GET), `PATCH .../usuarios/:userId`, `PUT .../usuarios/:userId/password`, `DELETE .../usuarios/:userId`, protegidas por `verificarSuperAdmin`.
 - Usuario en la BD con `rol = 'superadmin'` y `store_id = NULL`. Crear con:
   ```bash
   cd backend && node scripts/crear_superadmin.js [usuario] [password]
@@ -27,6 +27,7 @@ Panel separado para administración de tiendas (CRUD de `stores`) y creación de
 - `/tiendas/nueva` — Alta de tienda.
 - `/tiendas/[id]/editar` — Edición de tienda.
 - `/tiendas/[id]/crear-usuario` — Crear usuario inicial para esa tienda (admin o kiosco).
+- `/tiendas/[id]/usuarios` — Listar, cambiar rol, restablecer contraseña y eliminar usuarios del panel de esa tienda (fuente: `myca_admin.usuarios`).
 
 ## Notas
 

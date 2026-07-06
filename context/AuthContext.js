@@ -58,6 +58,7 @@ export const AuthProvider = ({ children }) => {
   const [state, dispatch] = useReducer(authReducer, initialState);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     const token = localStorage.getItem('superadmin_token');
     if (!token) {
       dispatch({ type: 'SET_LOADING', payload: false });
@@ -107,7 +108,9 @@ export const AuthProvider = ({ children }) => {
           });
           return { success: false, message: 'Solo usuarios Super Admin pueden acceder aquí.' };
         }
-        localStorage.setItem('superadmin_token', data.token);
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('superadmin_token', data.token);
+        }
         dispatch({
           type: 'LOGIN_SUCCESS',
           payload: {
@@ -135,9 +138,11 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    localStorage.removeItem('superadmin_token');
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('superadmin_token');
+      window.location.href = '/login';
+    }
     dispatch({ type: 'LOGOUT' });
-    if (typeof window !== 'undefined') window.location.href = '/login';
   };
 
   const value = useMemo(

@@ -1,7 +1,11 @@
 import { useState } from 'react';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
+import { LockClosedIcon } from '@heroicons/react/24/outline';
+
+const PAGE_TITLE = 'Iniciar sesión - Super Panel';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -11,7 +15,7 @@ export default function Login() {
   const router = useRouter();
 
   if (isAuthenticated) {
-    router.replace('/tiendas');
+    router.replace('/inicio');
     return null;
   }
 
@@ -26,7 +30,7 @@ export default function Login() {
       const result = await login(username, password);
       if (result.success) {
         toast.success(result.message);
-        router.replace('/tiendas');
+        router.replace('/inicio');
       } else {
         toast.error(result.message);
       }
@@ -46,14 +50,22 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-      <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2 text-center">
-          Super Admin
-        </h1>
-        <p className="text-gray-600 text-sm text-center mb-6">
-          Solo usuarios con rol superadmin
-        </p>
+    <>
+      <Head>
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content="Iniciar sesión en el panel de super administración del SaaS" />
+      </Head>
+      <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+        <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <LockClosedIcon className="h-8 w-8 text-indigo-600" />
+            <h1 className="text-2xl font-bold text-gray-900">
+              Super Panel
+            </h1>
+          </div>
+          <p className="text-gray-600 text-sm text-center mb-6">
+            Solo usuarios con rol superadmin
+          </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -91,5 +103,6 @@ export default function Login() {
         </form>
       </div>
     </div>
+    </>
   );
 }
