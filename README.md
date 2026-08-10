@@ -1,35 +1,44 @@
-# Panel Super Admin
+# MyCarrito Super Panel
 
-Panel separado para administración de tiendas (CRUD de `stores`) y creación de usuario inicial por tienda. Solo usuarios con rol **superadmin** pueden acceder.
+Panel de control de la plataforma MyCarrito, construido con Next.js y React. Su acceso está reservado al rol `superadmin` y no opera dentro del contexto de una tienda individual.
 
 ## Requisitos
 
-- Backend con rutas `/admin/stores` (GET, POST, PUT, DELETE), `/admin/stores/:id/crear-usuario` (POST) y gestión de usuarios de tienda en `myca_admin`: `/admin/stores/:id/usuarios` (GET), `PATCH .../usuarios/:userId`, `PUT .../usuarios/:userId/password`, `DELETE .../usuarios/:userId`, protegidas por `verificarSuperAdmin`.
-- Usuario en la BD con `rol = 'superadmin'` y `store_id = NULL`. Crear con:
-  ```bash
-  cd backend && node scripts/crear_superadmin.js [usuario] [password]
-  ```
-  Por defecto: usuario `superadmin`, contraseña `superadmin123`.
+- Node.js 18 o superior.
+- Backend de MyCarrito con las rutas de superadministración habilitadas.
+- Un usuario `superadmin` creado mediante el procedimiento seguro del backend.
 
-## Configuración
+## Configuración local
 
-1. Copiar `.env.example` a `.env` (o crear `.env`) con:
-   ```
-   NEXT_PUBLIC_API_URL=http://localhost:4000
-   ```
-2. `npm install`
-3. `npm run dev` — corre en http://localhost:3002
+```bash
+cp .env.example .env.local
+npm ci
+npm run dev
+```
 
-## Rutas
+El panel queda disponible en `http://localhost:3002`. `NEXT_PUBLIC_API_URL` debe apuntar al backend.
 
-- `/login` — Login (solo superadmin).
-- `/tiendas` — Listado de tiendas (alta, edición, desactivar, crear usuario).
-- `/tiendas/nueva` — Alta de tienda.
-- `/tiendas/[id]/editar` — Edición de tienda.
-- `/tiendas/[id]/crear-usuario` — Crear usuario inicial para esa tienda (admin o kiosco).
-- `/tiendas/[id]/usuarios` — Listar, cambiar rol, restablecer contraseña y eliminar usuarios del panel de esa tienda (fuente: `myca_admin.usuarios`).
+No confirmar `.env.local`, tokens ni contraseñas. Toda variable `NEXT_PUBLIC_*` es visible en el navegador y no puede contener secretos.
 
-## Notas
+## Funcionalidades y rutas
 
-- El token se guarda en `localStorage` como `superadmin_token` (distinto del panel normal `admin_token`).
-- No se envía `X-Store-Id` en las peticiones; las rutas de superadmin no usan tenant.
+- `/login`: autenticación exclusiva de superadministración.
+- `/inicio`: resumen de la plataforma.
+- `/tiendas`: listado y gestión de tiendas.
+- `/tiendas/nueva`: alta y aprovisionamiento de una tienda.
+- `/tiendas/[id]/editar`: configuración de la tienda.
+- `/tiendas/[id]/crear-usuario`: creación de un usuario inicial.
+- `/tiendas/[id]/usuarios`: administración de usuarios de la tienda.
+
+El token usa un espacio separado del panel operativo. Las solicitudes de superadministración no deben enviar un tenant elegido por el cliente; el backend valida el rol y resuelve el alcance autorizado.
+
+## Scripts
+
+```bash
+npm run dev       # desarrollo en el puerto 3002
+npm run build     # build de producción
+npm start         # servir en el puerto 3002
+npm run lint      # análisis estático
+```
+
+La guía de despliegue específica está en `DEPLOY-VPS.md`; la arquitectura y la preparación de la base administrativa están documentadas en el directorio superior.
